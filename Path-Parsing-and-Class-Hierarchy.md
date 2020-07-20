@@ -12,3 +12,6 @@ I wrote the interfaces between the two classes separately by what actually made 
 Lets now take a peak inside of Path.lvclass:Initialize.vi which very closely resembles the sudo UML diagram from above:
 ![image](https://user-images.githubusercontent.com/37567672/87974809-a0cf4780-ca98-11ea-91ae-c95c8f09b118.png)
 This is using a factory pattern to create the different commands for both the Paths and Transforms. I did these in parallel because they can both take a few milliseconds, so I figured that since they have no dependencies, I might as well do them in parallel to try and speed up the process.
+
+## Path Commands
+Each command is slightly different when it comes to the number of expected coordinates, and needed points to make the command have meaning. By this I mean that a Lineto command needs the point before it, and the closepath command needs both the initial point and the point before it. Furthermore, the lineto command takes a single point, while the curveto command takes 3, the Horizontal and Vertical lineto commands only take 1 coordinate, rather than a point (ie 2 coordinates). And to complicate things even further, the closepath command takes zero points.
