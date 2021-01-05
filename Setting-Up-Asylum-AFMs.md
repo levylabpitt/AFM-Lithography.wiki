@@ -1,0 +1,6 @@
+This page is intended to be used to guide you through setting up the Asylum MFP-3D and Asylum Cypher AFMs.
+1. You will need to install Igor Pro 6.37 (regardless if you have the control software for the AFM already installed or not). The reason for this is because to communicate with the control software, we use ActiveX Interop communication, and the normal install for the AFM control software does not properly register itself with Windows. However, by installing Igor Pro 6.37, it will update the windows registry properly to allow for ActiveX communication with the Microscope control software. You can download the installer for Igor Pro 6.37 [here.](https://www.wavemetrics.com/software/igor-pro-637-installer)
+2. Make sure that you have the microscope control software installed. Follow the instructions from [Asylum](https://afm.oxinst.com/) to do this. 
+3. Now you will want to make sure that the Asylum API LabVIEW base driver is installed. It can be found [here](https://github.com/levylabpitt/Asylum-API) and installed using the VI Package Manager.
+
+Asylum microscopes should now be able to communicate with the AFM Lithography software.
